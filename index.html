@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Hari Narayan Sah (Harry), AI engineer in Bhaktapur, Nepal. Voice agents, Nepali speech and language models, computer vision.">
+    <meta name="description" content="Hari Narayan Sah (Harry), AI engineer in Lalitpur, Nepal. Voice agents, Nepali speech and language models, computer vision.">
     <title>Harry · Hari Narayan Sah</title>
     <link rel="icon" href="./assets/favicon/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="./assets/favicon/favicon-32.png" type="image/png" sizes="32x32">
@@ -251,8 +251,8 @@
             </nav>
         </header>
         <div class="sub-mast">
-            <span>AI engineer · Bhaktapur, Nepal</span>
-            <span id="clock">Bhaktapur time</span>
+            <span>AI engineer · Lalitpur, Nepal</span>
+            <span id="clock">Lalitpur time</span>
         </div>
 
         <!-- INTRO -->
@@ -270,7 +270,6 @@
                     <a class="u" href="https://github.com/45Harry" target="_blank" rel="noopener">GitHub</a>
                     <a class="u" href="https://huggingface.co/Imbatmann" target="_blank" rel="noopener">Hugging Face</a>
                     <a class="u" href="https://www.linkedin.com/in/45harry" target="_blank" rel="noopener">LinkedIn</a>
-                    <a class="u" href="https://x.com/BatmanThe8696" target="_blank" rel="noopener">X</a>
                     <a class="u" href="./assets/Hari Narayan Sah Resume AI Engineer.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
                 </div>
             </div>
@@ -629,10 +628,9 @@
                     <a class="u" href="https://github.com/45Harry" target="_blank" rel="noopener">GitHub</a>
                     <a class="u" href="https://www.linkedin.com/in/45harry" target="_blank" rel="noopener">LinkedIn</a>
                     <a class="u" href="https://huggingface.co/Imbatmann" target="_blank" rel="noopener">Hugging Face</a>
-                    <a class="u" href="https://x.com/BatmanThe8696" target="_blank" rel="noopener">X / Twitter</a>
                     <a class="u" href="tel:+9779814743551">+977 981 474 3551</a>
                 </div>
-                <div class="hand">— Harry, from Bhaktapur</div>
+                <div class="hand">— Harry, from Lalitpur</div>
             </div>
         </section>
 
@@ -645,15 +643,15 @@
 
 <script>
 (function () {
-    // local time in Bhaktapur (UTC+5:45)
+    // local time in Lalitpur (UTC+5:45)
     var clock = document.getElementById("clock");
     function tick() {
         try {
             var t = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Kathmandu", hour: "2-digit", minute: "2-digit" });
             var h = +t.slice(0, 2);
             var mood = h < 6 ? "probably asleep" : h < 10 ? "having chiya" : h < 19 ? "at work" : "on side projects";
-            clock.textContent = t + " in Bhaktapur · " + mood;
-        } catch (e) { clock.textContent = "Bhaktapur, UTC+5:45"; }
+            clock.textContent = t + " in Lalitpur · " + mood;
+        } catch (e) { clock.textContent = "Lalitpur, UTC+5:45"; }
     }
     tick(); setInterval(tick, 30000);
 
