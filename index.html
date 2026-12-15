@@ -47,6 +47,10 @@
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.22 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
         .page { position: relative; z-index: 1; }
+        #bat-cursor { position: fixed; z-index: 999; left: 0; top: 0; pointer-events: none; user-select: none; opacity: 0; font: 29px/1 system-ui, sans-serif; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); transform: translate3d(-100px,-100px,0) rotate(-12deg); will-change: transform; }
+        #bat-cursor.is-visible { opacity: 1; }
+        @media (pointer: fine) { body.bat-cursor-active, body.bat-cursor-active a, body.bat-cursor-active button { cursor: none !important; } }
+        .cms-edit-mode #bat-cursor { display: none; }
         a { color: inherit; }
         ::selection { background: #f2c94c; color: var(--ink); }
 
@@ -66,12 +70,18 @@
         .mast {
             display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap;
             padding: 26px 0 18px; border-bottom: 1px solid var(--ink);
+            position: sticky; top: 0; z-index: 20; background: rgba(244,239,230,.94);
+            -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+            transition: padding .2s ease, box-shadow .2s ease, background-color .2s ease;
         }
+        .mast.is-scrolled { padding-top: 13px; padding-bottom: 11px; box-shadow: 0 8px 18px rgba(29,27,24,.06); background: rgba(244,239,230,.97); }
         .mast .name { font-family: var(--serif); font-weight: 600; font-size: 20px; letter-spacing: -.01em; text-decoration: none; }
         .mast .name span { font-family: var(--sans); font-weight: 400; font-size: 13px; color: var(--ink-3); margin-left: 8px; }
         .mast nav { display: flex; gap: 22px; font-size: 14px; }
         .mast nav a { text-decoration: none; color: var(--ink-2); }
         .mast nav a:hover { color: var(--red); }
+        .mast nav a[aria-current="location"] { color: var(--red); }
+        section[id], .contact[id] { scroll-margin-top: 88px; }
         .sub-mast {
             display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
             font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); padding: 8px 0;
@@ -272,7 +282,10 @@
         @media (max-width: 520px) {
             body { font-size: 16px; }
             .wrap { width: calc(100% - 36px); }
-            .mast nav { display: none; }
+            .mast { gap: 8px; padding: 13px 0 10px; }
+            .mast .name span { display: none; }
+            .mast nav { order: 2; width: 100%; gap: 21px; overflow-x: auto; padding: 1px 0 4px; white-space: nowrap; scrollbar-width: none; }
+            .mast nav::-webkit-scrollbar { display: none; }
             .figures { gap: 20px; }
             .site-footer { min-height: 290px; padding: 25px 20px 16px; }
             .footer-heading { align-items: flex-start; flex-direction: column; gap: 16px; }
@@ -296,6 +309,7 @@
 
 <body>
 <div class="page">
+    <span id="bat-cursor" aria-hidden="true">🦇</span>
     <svg class="art-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
         <symbol id="art-clinical" viewBox="0 0 220 112" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="220" height="112" rx="4" stroke="none" fill="#e8e3d2"/><g class="art-mark"><path class="art-line" d="M22 30h58q9 0 9 9v19q0 9-9 9H52l-13 11V67H22q-9 0-9-9V39q0-9 9-9z"/><path class="art-accent" d="M33 47h5v13h-5zm10-7h5v20h-5zm10 4h5v16h-5zm10-8h5v24h-5z"/><path class="art-detail" d="M104 40h92v54h-92zM116 51h55m-55 10h68m-68 10h45"/><path class="art-blue" d="M184 79l5 5 9-12"/></g></symbol>
         <symbol id="art-nepali-model" viewBox="0 0 220 112" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="220" height="112" rx="4" stroke="none" fill="#efe1c8"/><g class="art-mark"><text x="20" y="64" fill="#b8361e" font-family="Fraunces,serif" font-size="36" stroke="none">नेपाल</text><path class="art-line" d="M129 27h67v16h-67zm0 24h49v12h-49zm0 20h61v12h-61z"/><circle cx="139" cy="35" r="3" fill="#24427a"/><circle cx="155" cy="35" r="3" fill="#b8361e"/><circle cx="171" cy="35" r="3" fill="#24427a"/><path class="art-detail" d="M25 83h72m-63 7h52"/></g></symbol>
@@ -316,7 +330,7 @@
 
         <header class="mast">
             <a class="name" href="#">Hari Narayan Sah <span>(everyone calls me Harry)</span></a>
-            <nav>
+            <nav aria-label="Main navigation">
                 <a href="#now">Now</a>
                 <a href="#work">Work</a>
                 <a href="#side">Side projects</a>
@@ -777,6 +791,40 @@
     initReveals();
     window.addEventListener("portfolio:content-loaded", initReveals);
 
+    var mast = document.querySelector(".mast");
+    var navLinks = mast ? Array.prototype.slice.call(mast.querySelectorAll("nav a[href^='#']")) : [];
+    var navSections = navLinks.map(function (link) { return document.getElementById(link.getAttribute("href").slice(1)); }).filter(Boolean);
+    function updateMast() {
+        if (mast) mast.classList.toggle("is-scrolled", window.scrollY > 12);
+    }
+    updateMast();
+    window.addEventListener("scroll", updateMast, { passive: true });
+    if ("IntersectionObserver" in window && navLinks.length) {
+        var activeNav = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                navLinks.forEach(function (link) {
+                    if (link.getAttribute("href") === "#" + entry.target.id) link.setAttribute("aria-current", "location");
+                    else link.removeAttribute("aria-current");
+                });
+            });
+        }, { rootMargin: "-22% 0px -68% 0px" });
+        navSections.forEach(function (section) { activeNav.observe(section); });
+    }
+
+    var batCursor = document.getElementById("bat-cursor");
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var editPreview = new URLSearchParams(window.location.search).get("cms") === "1" || window.__CMS_PREVIEW__;
+    if (batCursor && !editPreview && window.matchMedia && window.matchMedia("(pointer: fine)").matches) {
+        document.body.classList.add("bat-cursor-active");
+        window.addEventListener("pointermove", function (event) {
+            batCursor.style.transform = "translate3d(" + (event.clientX - 9) + "px," + (event.clientY - 13) + "px,0) rotate(" + Math.max(-18, Math.min(18, (event.movementX || 0) * .7)) + "deg)";
+            batCursor.classList.add("is-visible");
+        }, { passive: true });
+        document.addEventListener("pointerdown", function () { batCursor.style.scale = ".82"; });
+        document.addEventListener("pointerup", function () { batCursor.style.scale = "1"; });
+        document.addEventListener("pointerleave", function () { batCursor.classList.remove("is-visible"); });
+    }
     var params = new URLSearchParams(window.location.search);
     if (params.get("cms") === "1" || window.__CMS_PREVIEW__) return;
     var config = window.PORTFOLIO_SUPABASE;
