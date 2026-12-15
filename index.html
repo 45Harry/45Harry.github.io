@@ -46,12 +46,10 @@
             content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .5;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.22 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
-        #city-scene, #bat-scene { position: fixed; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.1s ease; }
+        #city-scene { position: fixed; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.1s ease; }
         body.city-scene-on #city-scene { opacity: .25; }
-        body.city-scene-on #bat-scene { opacity: .56; }
-        body.city-scene-on .bat-backdrop { display: none; }
-        @media (prefers-reduced-motion: reduce) { #city-scene, #bat-scene { transition: none; } }
-        @media print { #city-scene, #bat-scene { display: none !important; } }
+        @media (prefers-reduced-motion: reduce) { #city-scene { transition: none; } }
+        @media print { #city-scene { display: none !important; } }
         .page { position: relative; z-index: 1; }
         #bat-cursor { position: fixed; z-index: 999; left: 0; top: 0; pointer-events: none; user-select: none; opacity: 0; color: var(--ink); filter: drop-shadow(0 2px 3px rgba(29,27,24,.28)); transform: translate3d(-100px,-100px,0); will-change: transform; transition: color .15s ease; }
         #bat-cursor svg { display: block; width: 46px; height: auto; overflow: visible; }
@@ -113,9 +111,6 @@
 
         /* ---------- intro ---------- */
         .intro { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr 300px; gap: 64px; padding: 72px 0 56px; align-items: start; }
-        .bat-backdrop { position: absolute; z-index: -1; top: 4px; right: -72px; width: min(650px, 68vw); aspect-ratio: 2 / 1; margin: 0; pointer-events: none; opacity: .075; animation: bat-drift 12s ease-in-out .6s infinite alternate; transition: opacity .6s ease; }
-        .bat-backdrop img { display: block; width: 100%; height: auto; transition: opacity .4s ease; }
-        @keyframes bat-drift { from { transform: translate3d(0, 0, 0) rotate(-1deg); } to { transform: translate3d(-12px, 9px, 0) rotate(1deg); } }
         .hello { font-family: var(--hand); font-size: 30px; color: var(--red); transform: rotate(-2deg); display: inline-block; margin-bottom: 6px; }
         .intro h1 {
             font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 5.4vw, 64px);
@@ -287,9 +282,7 @@
 
         @media (max-width: 860px) {
             .intro { grid-template-columns: 1fr; gap: 40px; padding-top: 48px; }
-            .bat-backdrop { top: 18px; right: -60px; width: min(600px, 92vw); opacity: .055; }
             body.city-scene-on #city-scene { opacity: .17; }
-            body.city-scene-on #bat-scene { opacity: .44; }
             .polaroid { max-width: 260px; margin-left: 8px; }
             .sh, .job { grid-template-columns: 1fr; gap: 10px; }
             .body-col { margin-left: 0; }
@@ -324,7 +317,6 @@
             .intro > div > .hello, .intro h1, .intro .lede, .intro-links { opacity: 1; animation: none; }
             .polaroid { opacity: 1; animation: none; transition: none; }
             .project-art, .side-art { transition: none; }
-            .bat-backdrop { animation: none; }
         }
         @media print {
             body::before { display: none; }
@@ -416,7 +408,6 @@
 
         <!-- INTRO -->
         <div class="intro">
-            <figure class="bat-backdrop" aria-hidden="true"><img src="./assets/bat-shadow.svg" alt=""></figure>
             <div>
                 <div class="hello">नमस्ते, hi there —</div>
                 <h1>I build voice agents people actually talk to, and I'm teaching computers to <em>speak Nepali</em>.</h1>
@@ -1004,7 +995,7 @@
     });
 })();
 </script>
-<script type="module" src="./assets/bat-scene.js"></script>
+<script type="module" src="./assets/city-scene.js"></script>
 </body>
 
 </html>
