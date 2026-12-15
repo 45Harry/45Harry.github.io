@@ -29,7 +29,10 @@
         var parsed = new DOMParser().parseFromString(fullHtml, "text/html");
         var page = parsed.querySelector(".page");
         if (!page) throw new Error("The portfolio page wrapper is missing.");
-        page.innerHTML = pageHtml;
+        var content = parsed.createElement("div");
+        content.innerHTML = pageHtml;
+        content.querySelectorAll(".footer-photo, .footer-shade, .footer-credit").forEach(function (element) { element.remove(); });
+        page.innerHTML = content.innerHTML;
         var previewMarker = parsed.createElement("script");
         previewMarker.textContent = "window.__CMS_PREVIEW__=true;";
         previewMarker.setAttribute("data-cms-preview", "true");
