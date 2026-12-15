@@ -1,6 +1,64 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" fill="none">
-  <path fill="#1d1b18" d="M0 296h41v-38h35v24h31v-59h43v36h24v-71h39v41h29v-96h33v57h25v-82l25-49 22 37 19-37 26 49v82h25v-57h33v96h29v-41h39v71h24v-36h43v59h31v-24h35v38h41v64H0z" opacity=".24"/>
-  <path fill="#1d1b18" d="m360 70 26 36 39-42 10 55c33-4 59-18 86-37l-10 47c34 2 61-7 91-23l-24 47c35 10 66 7 100-2l-39 43c27 18 54 25 87 27-45 24-91 30-143 24-34 27-70 39-111 40-34 1-70-10-112-35-42 25-78 36-112 35-41-1-77-13-111-40-52 6-98 0-143-24 33-2 60-9 87-27l-39-43c34 9 65 12 100 2l-24-47c30 16 57 25 91 23l-10-47c27 19 53 33 86 37l10-55 39 42z"/>
-  <path fill="#1d1b18" d="M312 127c14-15 32-23 48-23s34 8 48 23l-9 34c-11 13-25 20-39 20s-28-7-39-20z"/>
-  <path fill="#f4efe6" d="m327 148 19 5-14 7zm66 0-19 5 14 7z" opacity=".8"/>
+  <style>
+    .wing { transform-box: view-box; transform-origin: 344px 106px; }
+    .wing-l { animation: bat-flap-l 4.8s ease-in-out infinite alternate; }
+    .wing-r { animation: bat-flap-r 4.8s ease-in-out infinite alternate; }
+    .bat-body { animation: bat-bob 4.8s ease-in-out infinite alternate; }
+    @keyframes bat-flap-l { from { transform: rotate(4.5deg); } to { transform: rotate(-4deg); } }
+    @keyframes bat-flap-r { from { transform: rotate(4.5deg); } to { transform: rotate(-4deg); } }
+    @keyframes bat-bob { from { transform: translateY(0); } to { transform: translateY(2.5px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .wing, .bat-body { animation: none; }
+    }
+  </style>
+  <defs>
+    <g id="bat-wing">
+      <path fill="#1d1b18" d="M344 106C328 88 312 78 298 72 278 64 250 58 226 62 184 66 132 80 92 100 74 108 56 120 40 134 62 148 84 152 102 188Q142 166 160 208 212 174 242 202 296 178 338 184Z"/>
+      <path fill="#1d1b18" d="M226 60C218 48 210 40 198 34 208 44 214 52 218 66Z"/>
+      <g stroke="#f4efe6" stroke-width="1.5" stroke-linecap="round" opacity=".5">
+        <path d="M340 104 298 72 230 63"/>
+        <path d="M226 62C170 70 104 94 40 134"/>
+        <path d="M226 62C186 96 140 130 102 188"/>
+        <path d="M226 62C210 104 184 150 160 208"/>
+        <path d="M226 62C238 104 244 150 242 202"/>
+      </g>
+    </g>
+    <g id="bat-ear">
+      <path fill="#1d1b18" d="M350 62C348 46 340 30 328 18 334 38 336 52 340 68Z"/>
+      <path fill="#f4efe6" opacity=".35" d="M345 60C343 48 339 37 333 28 336 40 338 50 339 63Z"/>
+    </g>
+    <pattern id="win" width="12" height="16" patternUnits="userSpaceOnUse">
+      <rect x="4" y="4" width="4" height="7" fill="#f4efe6"/>
+    </pattern>
+  </defs>
+
+  <!-- skyline, far layer -->
+  <path fill="#1d1b18" fill-opacity=".42" d="M0 360V252H28V240H44V262H78V226L86 214 94 226V246H132V270H170V248H198V228H212V258H252V276H300V250H332V282H400V262H438V232H456V252H492V276H536V244H560V222L568 214 576 222V248H612V264H648V242H676V228H694V256H720V360Z"/>
+  <path fill="#1d1b18" fill-opacity=".42" d="M84 214h4v-34h-4zm482 8h4v-40h-4zM608 264h4v-22h-4z"/>
+
+  <!-- skyline, near layer -->
+  <g class="city">
+    <path fill="#1d1b18" d="M0 360V272H22V262H38V290H64V276H92V264H108V288H134V256H150V242H160V226H166V214H170V226H176V242H186V256H202V286H236V268H262V258H282V280H312V262H336V274H360V290H388V282H416V260H438V246H452V236H462V250H482V272H508V258H526V244H536V232H542V220H546V210H550V232H558V244H570V262H596V278H618V264H646V252H668V268H692V256H708V268H720V360Z"/>
+    <path fill="#1d1b18" d="M163 226V184h3v42zm-7 0v-16h3v16zm17 0v-22h3v22zm368-16v-42h3v42zm-6 0v-18h3v18zm14 0v-24h3v24z"/>
+    <path fill="#1d1b18" fill-rule="evenodd" d="M240 268v-20h4v20zm36 0v-20h-4v20zm-32-22h32v-16h-32zm-2-16h36l-4-8h-28zm-140 40h-6v-14h6zm16-20h-6v-12h6zm340 12h6v-14h-6zm-18-16h6v-12h-6z"/>
+    <g fill="#f4efe6" opacity=".62">
+      <path d="M22 262h16v-6H22zm0 10h16v-6H22zm40-26h28v-5H62zm0 9h28v-5H62zm0 9h28v-5H62zm24-42h7v-5h-7zm-10 0h7v-5h-7zm38 34h24v-5h-24zm0 9h24v-5h-24zm0 9h24v-5h-24zm-64 0h24v-5H50zm0 9h24v-5H50zm180-14h22v-5h-22zm0 9h22v-5h-22zm208 4h20v-5h-20zm0 9h20v-5h-20zm96-12h22v-5h-22zm0 9h22v-5h-22zm78 10h20v-5h-20zm0 9h20v-5h-20zm12 12h8v-5h-8z"/>
+    </g>
+    <rect x="0" y="358" width="720" height="2" fill="#1d1b18"/>
+  </g>
+
+  <!-- bat -->
+  <g class="bat-body">
+    <g class="wing wing-l"><use href="#bat-wing"/></g>
+    <g transform="translate(720 0) scale(-1 1)"><g class="wing wing-r"><use href="#bat-wing"/></g></g>
+    <use href="#bat-ear"/>
+    <g transform="translate(720 0) scale(-1 1)"><use href="#bat-ear"/></g>
+    <path fill="#1d1b18" d="M360 58C348 58 340 68 342 82 343 92 350 100 360 102 370 100 377 92 378 82 380 68 372 58 360 58Z"/>
+    <path fill="#1d1b18" d="M344 92C356 86 364 86 376 92 384 108 382 134 372 158L368 180C364 188 356 188 352 180L348 158C338 134 336 108 344 92Z"/>
+    <path fill="#1d1b18" d="M350 174C344 186 342 196 344 202 352 198 356 196 360 198 364 196 368 198 376 202 378 196 376 186 370 174Z"/>
+    <path fill="#1d1b18" d="M350 176 345 196 339 199 347 190 352 180zm20 0 5 20 6 3-8-9-5-10z"/>
+    <ellipse cx="350" cy="82" rx="3.4" ry="2" fill="#f4efe6" opacity=".85" transform="rotate(-18 350 82)"/>
+    <ellipse cx="370" cy="82" rx="3.4" ry="2" fill="#f4efe6" opacity=".85" transform="rotate(18 370 82)"/>
+    <path fill="#f4efe6" opacity=".4" d="M360 92l-2 6h4z"/>
+  </g>
 </svg>
