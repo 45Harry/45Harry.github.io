@@ -47,7 +47,7 @@
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.22 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
         .page { position: relative; z-index: 1; }
-        #bat-cursor { position: fixed; z-index: 999; left: 0; top: 0; pointer-events: none; user-select: none; opacity: 0; font: 29px/1 system-ui, sans-serif; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); transform: translate3d(-100px,-100px,0) rotate(-12deg); will-change: transform; }
+        #bat-cursor { position: fixed; z-index: 999; left: 0; top: 0; pointer-events: none; user-select: none; opacity: 0; font: 29px/1 system-ui, sans-serif; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); transform: translate3d(-100px,-100px,0); will-change: transform; }
         #bat-cursor.is-visible { opacity: 1; }
         @media (pointer: fine) { body.bat-cursor-active, body.bat-cursor-active a, body.bat-cursor-active button { cursor: none !important; } }
         .cms-edit-mode #bat-cursor { display: none; }
@@ -818,11 +818,9 @@
     if (batCursor && !editPreview && window.matchMedia && window.matchMedia("(pointer: fine)").matches) {
         document.body.classList.add("bat-cursor-active");
         window.addEventListener("pointermove", function (event) {
-            batCursor.style.transform = "translate3d(" + (event.clientX - 9) + "px," + (event.clientY - 13) + "px,0) rotate(" + Math.max(-18, Math.min(18, (event.movementX || 0) * .7)) + "deg)";
+            batCursor.style.transform = "translate3d(" + (event.clientX - 9) + "px," + (event.clientY - 13) + "px,0)";
             batCursor.classList.add("is-visible");
         }, { passive: true });
-        document.addEventListener("pointerdown", function () { batCursor.style.scale = ".82"; });
-        document.addEventListener("pointerup", function () { batCursor.style.scale = "1"; });
         document.addEventListener("pointerleave", function () { batCursor.classList.remove("is-visible"); });
     }
     var params = new URLSearchParams(window.location.search);
