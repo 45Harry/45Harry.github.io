@@ -1,0 +1,8 @@
+{
+  "name": "45harry-portfolio-cms",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cms": "node cms-server.mjs"
+  }
+}

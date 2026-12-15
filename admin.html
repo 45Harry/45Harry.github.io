@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111410">
+    <meta name="description" content="Local content studio for the Hari Narayan Sah portfolio.">
+    <title>Batcave Studio · Portfolio CMS</title>
+    <link rel="stylesheet" href="./admin.css">
+    <script src="./supabase-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./admin.js" defer></script>
+</head>
+<body>
+    <div class="auth-gate" id="auth-gate">
+        <section class="auth-card" aria-labelledby="auth-title">
+            <a class="brand auth-brand" href="/admin"><span class="brand-mark" aria-hidden="true">▰</span><span>BATCAVE <i>STUDIO</i></span></a>
+            <div class="auth-kicker" id="auth-kicker">PRIVATE SITE EDITOR</div>
+            <h1 id="auth-title">Your content,<br><em>under your control.</em></h1>
+            <p class="auth-copy" id="auth-copy">Sign in with the owner account connected to your Supabase project.</p>
+            <form id="login-form" hidden>
+                <label for="login-email">EMAIL</label>
+                <input id="login-email" type="email" autocomplete="username" required placeholder="you@example.com">
+                <label for="login-password">PASSWORD</label>
+                <input id="login-password" type="password" autocomplete="current-password" required placeholder="Your Supabase password">
+                <button class="button button-save login-button" type="submit">Sign in to your site <span aria-hidden="true">↗</span></button>
+            </form>
+            <div class="auth-message" id="auth-message" role="status" aria-live="polite">Checking the local Supabase setup…</div>
+            <div class="auth-foot"><span class="shield-icon" aria-hidden="true">⬡</span><span>Protected by Supabase Auth and database rules.</span></div>
+        </section>
+        <div class="auth-orbit orbit-one" aria-hidden="true"></div><div class="auth-orbit orbit-two" aria-hidden="true"></div>
+    </div>
+
+    <div class="studio-shell" id="studio-shell" hidden>
+        <header class="topbar">
+            <a class="brand" href="/admin" aria-label="Batcave Studio home">
+                <span class="brand-mark" aria-hidden="true">▰</span>
+                <span>BATCAVE <i>STUDIO</i></span>
+            </a>
+            <div class="topbar-center"><span class="live-dot"></span> SUPABASE CONNECTED <span class="topbar-divider">/</span> 45HARRY.GITHUB.IO</div>
+            <div class="topbar-actions">
+                <span class="save-state" id="save-state" role="status">All changes saved</span>
+                <button class="button button-quiet" id="signout-button" type="button">Sign out</button>
+                <button class="button button-quiet" id="discard-button" type="button" disabled>Discard</button>
+                <button class="button button-save" id="save-button" type="button" disabled><span aria-hidden="true">↗</span> Save to site</button>
+            </div>
+        </header>
+
+        <div class="workspace">
+            <aside class="sidebar" aria-label="Portfolio sections">
+                <div class="sidebar-label">YOUR SITE</div>
+                <div class="site-card">
+                    <div class="site-monogram">H</div>
+                    <div><strong>Harry's portfolio</strong><span>Personal website</span></div>
+                    <span class="site-menu" aria-hidden="true">···</span>
+                </div>
+                <nav class="section-nav" id="section-nav">
+                    <button class="nav-item active" type="button" data-section="top"><span class="nav-icon">⌂</span><span>Introduction</span><small>01</small></button>
+                    <button class="nav-item" type="button" data-section="now"><span class="nav-icon">◷</span><span>Right now</span><small>02</small></button>
+                    <button class="nav-item" type="button" data-section="work"><span class="nav-icon">▤</span><span>Selected work</span><small>08</small></button>
+                    <button class="nav-item" type="button" data-section="side"><span class="nav-icon">✳</span><span>Side projects</span><small>06</small></button>
+                    <button class="nav-item" type="button" data-section="toolbox"><span class="nav-icon">⌘</span><span>Toolbox</span><small>06</small></button>
+                    <button class="nav-item" type="button" data-section="cv"><span class="nav-icon">▧</span><span>Experience &amp; CV</span><small>05</small></button>
+                    <button class="nav-item" type="button" data-section="contact"><span class="nav-icon">↗</span><span>Contact</span><small>04</small></button>
+                </nav>
+                <div class="sidebar-bottom">
+                    <div class="local-note"><span class="lock-icon" aria-hidden="true">▣</span><div><strong>Protected workspace</strong><p>Supabase Auth signs you in. Row rules limit editing to your owner account.</p></div></div>
+                    <a class="source-link" href="https://github.com/45Harry/45Harry.github.io" target="_blank" rel="noopener">Open source repository <span>↗</span></a>
+                    <div class="account"><span class="account-avatar">H</span><span><strong>Harry</strong><small>Site owner</small></span><span class="account-more">···</span></div>
+                </div>
+            </aside>
+
+            <main class="main-area">
+                <div class="page-heading">
+                    <div>
+                        <div class="eyebrow"><span>CONTENT</span><b>/</b> PORTFOLIO</div>
+                        <h1>Your site, <em>your words.</em></h1>
+                        <p>Click any highlighted text in the preview to edit it. Click a link or photo to update its details.</p>
+                    </div>
+                    <div class="heading-tools">
+                        <button class="button button-new" id="new-item-button" type="button" hidden>＋ <span id="new-item-label">New item</span></button>
+                        <div class="view-switch" aria-label="Preview size">
+                            <button class="view-button active" type="button" data-view="desktop" aria-label="Desktop preview" title="Desktop preview">▰</button>
+                            <button class="view-button" type="button" data-view="mobile" aria-label="Mobile preview" title="Mobile preview">▯</button>
+                        </div>
+                        <a class="open-site" href="/" target="_blank" rel="noopener">Open site <span>↗</span></a>
+                    </div>
+                </div>
+
+                <div class="editor-layout">
+                    <section class="preview-panel" aria-label="Live portfolio preview">
+                        <div class="panel-bar">
+                            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                            <div class="address-bar"><span>◉</span> 45harry.github.io <b>·</b> editing preview</div>
+                            <div class="panel-indicator"><span class="live-dot"></span> LIVE PREVIEW</div>
+                        </div>
+                        <div class="preview-wrap" id="preview-wrap">
+                            <iframe id="site-preview" title="Editable preview of your portfolio" src="/?cms=1"></iframe>
+                            <div class="preview-loading" id="preview-loading"><span class="spinner"></span><span>Opening your portfolio…</span></div>
+                        </div>
+                        <div class="preview-footer"><span><kbd>Click</kbd> text to edit in place</span><span id="preview-size-label">Desktop · 100%</span></div>
+                    </section>
+
+                    <aside class="inspector" aria-label="Selection details">
+                        <div class="inspector-head"><div><div class="inspector-kicker">INSPECTOR</div><h2 id="inspector-title">Make it yours</h2></div><span class="inspector-spark" aria-hidden="true">✳</span></div>
+                        <div class="inspector-body" id="inspector-empty">
+                            <div class="empty-illustration" aria-hidden="true"><span>✎</span><i></i><b></b></div>
+                            <h3>Select something to edit</h3>
+                            <p>Choose text, a link, or a photo in the preview. Your changes appear there as you type.</p>
+                            <div class="quick-tip"><span>TIP</span> Use the section list to jump around your page.</div>
+                        </div>
+                        <div class="inspector-body selection-details" id="selection-details" hidden>
+                            <div class="field-group"><label for="selected-text">SELECTED CONTENT</label><div class="selection-preview" id="selected-text">Text on the page</div><p class="field-help">Edit this directly in the preview.</p></div>
+                            <div class="field-group" id="link-field" hidden><label for="link-url">LINK ADDRESS</label><input id="link-url" type="text" inputmode="url" spellcheck="false" placeholder="https://example.com"><p class="field-help">Paste a full link or use a mailto: or tel: address.</p></div>
+                            <div class="field-group" id="image-field" hidden><label for="image-url">IMAGE FILE</label><input id="image-url" type="text" spellcheck="false" placeholder="./profile_pic.jpg"><p class="field-help">Use a file in this site or an image URL.</p><label class="sub-label" for="image-alt">IMAGE DESCRIPTION</label><input id="image-alt" type="text" placeholder="Describe the photo"><p class="field-help">This description helps visitors using a screen reader.</p></div>
+                            <div class="field-group"><label>PAGE SECTION</label><div class="section-chip" id="selection-section">Introduction</div></div>
+                            <div class="entry-management" id="entry-management" hidden>
+                                <div class="field-group"><label>PROJECT ORDER</label><div class="order-actions"><button class="order-button" id="move-up-button" type="button" title="Move earlier">↑ Move up</button><button class="order-button" id="move-down-button" type="button" title="Move later">↓ Move down</button></div></div>
+                                <button class="delete-button" id="delete-item-button" type="button">Remove this item</button>
+                            </div>
+                            <div class="inspector-hint"><span aria-hidden="true">⌘</span><p>Use <kbd>Discard</kbd> to reload the last saved version. Saving publishes through Supabase.</p></div>
+                        </div>
+                        <div class="inspector-bottom"><span class="shield-icon" aria-hidden="true">⬡</span><span>Your approved Supabase account can publish portfolio changes.</span></div>
+                    </aside>
+                </div>
+                <footer class="workspace-footer"><span>BATCAVE STUDIO <b>·</b> SUPABASE CMS</span><span>Built for the work behind the work.</span><span id="last-saved">Ready when you are</span></footer>
+            </main>
+        </div>
+    </div>
+    <dialog class="entry-dialog" id="new-entry-dialog" aria-labelledby="dialog-title">
+        <form id="new-entry-form">
+            <div class="dialog-top"><span class="dialog-kicker">NEW CONTENT</span><button class="dialog-close" id="close-dialog-button" type="button" aria-label="Close">×</button></div>
+            <h2 id="dialog-title">Add to your work</h2>
+            <p class="dialog-copy">Start with the basics. You can fine tune every field in the page preview after adding it.</p>
+            <div class="dialog-grid">
+                <div class="dialog-field full"><label for="entry-title">TITLE</label><input id="entry-title" name="title" required maxlength="100" placeholder="A project name"></div>
+                <div class="dialog-field" id="entry-year-wrap"><label for="entry-year">YEAR</label><input id="entry-year" name="year" maxlength="28" placeholder="2026"></div>
+                <div class="dialog-field" id="entry-kind-wrap"><label for="entry-kind">CATEGORY</label><input id="entry-kind" name="kind" maxlength="48" placeholder="Personal project"></div>
+                <div class="dialog-field full" id="entry-summary-wrap"><label for="entry-summary">SHORT INTRO</label><input id="entry-summary" name="summary" maxlength="180" placeholder="What does it do?"></div>
+                <div class="dialog-field full"><label for="entry-description">DESCRIPTION</label><textarea id="entry-description" name="description" rows="4" maxlength="1600" placeholder="What did you build, and why?"></textarea></div>
+                <div class="dialog-field full"><label for="entry-stack">TOOLS / STACK</label><input id="entry-stack" name="stack" maxlength="240" placeholder="Python · FastAPI · ..."></div>
+                <div class="dialog-field full"><label for="entry-link">PROJECT LINK</label><input id="entry-link" name="link" type="url" placeholder="https://"></div>
+            </div>
+            <div class="dialog-actions"><button class="button button-quiet" id="cancel-dialog-button" type="button">Cancel</button><button class="button button-save" type="submit">Add to portfolio <span aria-hidden="true">↗</span></button></div>
+        </form>
+    </dialog>
+</body>
+</html>

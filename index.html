@@ -38,7 +38,9 @@
             font-size: 17px;
             line-height: 1.65;
             -webkit-font-smoothing: antialiased;
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath fill='%231d1b18' stroke='%23f4efe6' stroke-width='1.2' d='M16 7c-2-2-3-4-4-5-1 3-3 4-7 2 1 4-2 5-4 7 3 0 4 2 4 5 3-2 5-2 7 0 1 2 2 4 4 6 2-2 3-4 4-6 2-2 4-2 7 0 0-3 1-5 4-5-2-2-5-3-4-7-4 2-6 1-7-2-1 1-2 3-4 5z'/%3E%3Ccircle cx='13' cy='12' r='1' fill='%23f2c94c'/%3E%3Ccircle cx='19' cy='12' r='1' fill='%23f2c94c'/%3E%3C/svg%3E") 16 12, auto;
         }
+        a, button { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath fill='%23b8361e' stroke='%23f4efe6' stroke-width='1.2' d='M16 7c-2-2-3-4-4-5-1 3-3 4-7 2 1 4-2 5-4 7 3 0 4 2 4 5 3-2 5-2 7 0 1 2 2 4 4 6 2-2 3-4 4-6 2-2 4-2 7 0 0-3 1-5 4-5-2-2-5-3-4-7-4 2-6 1-7-2-1 1-2 3-4 5z'/%3E%3Ccircle cx='13' cy='12' r='1' fill='%23f2c94c'/%3E%3Ccircle cx='19' cy='12' r='1' fill='%23f2c94c'/%3E%3C/svg%3E") 16 12, pointer; }
         /* faint paper grain */
         body::before {
             content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .5;
@@ -77,7 +79,10 @@
         }
 
         /* ---------- intro ---------- */
-        .intro { display: grid; grid-template-columns: 1fr 300px; gap: 64px; padding: 72px 0 56px; align-items: start; }
+        .intro { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr 300px; gap: 64px; padding: 72px 0 56px; align-items: start; }
+        .bat-backdrop { position: absolute; z-index: -1; top: 8px; right: -88px; width: min(650px, 68vw); margin: 0; pointer-events: none; opacity: .075; animation: bat-drift 12s ease-in-out .6s infinite alternate; }
+        .bat-backdrop img { display: block; width: 100%; height: auto; }
+        @keyframes bat-drift { from { transform: translate3d(0, 0, 0) rotate(-1deg); } to { transform: translate3d(-12px, 9px, 0) rotate(1deg); } }
         .hello { font-family: var(--hand); font-size: 30px; color: var(--red); transform: rotate(-2deg); display: inline-block; margin-bottom: 6px; }
         .intro h1 {
             font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 5.4vw, 64px);
@@ -89,12 +94,31 @@
         .intro-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 30px; font-size: 15px; }
         .intro-links a { font-weight: 500; }
 
+        /* ---------- quiet, editorial motion ---------- */
+        @keyframes intro-rise {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes polaroid-motion {
+            0% { opacity: 0; transform: translateY(24px) rotate(6deg); }
+            100% { opacity: 1; transform: translateY(0) rotate(2.2deg); }
+        }
+        .intro > div > .hello,
+        .intro h1,
+        .intro .lede,
+        .intro-links { opacity: 0; animation: intro-rise .7s cubic-bezier(.2,.7,.25,1) forwards; }
+        .intro > div > .hello { animation-delay: .08s; }
+        .intro h1 { animation-delay: .18s; }
+        .intro .lede { animation-delay: .3s; }
+        .intro-links { animation-delay: .42s; }
+
         .polaroid {
             background: #fffdf8; padding: 12px 12px 52px; position: relative;
             box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 12px 30px -12px rgba(60,40,10,.35);
             transform: rotate(2.2deg); transition: transform .4s ease; margin-top: 14px;
+            animation: polaroid-motion .85s cubic-bezier(.2,.7,.25,1) .24s both;
         }
-        .polaroid:hover { transform: rotate(0deg) scale(1.01); }
+        .polaroid:hover { animation: none; transform: rotate(0deg) scale(1.01); }
         .polaroid img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; filter: saturate(.9) contrast(1.03); }
         .polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-family: var(--hand); font-size: 22px; color: var(--ink-2); }
         .tape {
@@ -150,6 +174,16 @@
         .stack { font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-top: 16px; line-height: 1.7; }
         .stack::before { content: "built with — "; color: var(--ink-2); }
         .links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14.5px; font-weight: 500; }
+        .art-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+        .project-art, .side-art { display: block; width: 100%; height: auto; overflow: visible; }
+        .project-art { margin: 0 0 13px; border-radius: 4px; }
+        .side-art { aspect-ratio: 220 / 112; margin-bottom: 18px; border-radius: 4px; }
+        .project-art, .side-art { transition: transform .3s ease; }
+        .job:hover .project-art, .side article:hover .side-art { transform: translateY(-3px) rotate(-1deg); }
+        .art-line { fill: none; stroke: #1d1b18; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .art-detail { fill: none; stroke: #847d72; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+        .art-accent { fill: #b8361e; }
+        .art-blue { fill: #24427a; }
         .aside {
             margin-top: 14px; padding: 12px 16px; border-left: 3px solid var(--red); background: rgba(184, 54, 30, .05);
             font-size: 15px; color: var(--ink-2); max-width: 640px;
@@ -199,15 +233,32 @@
         .contact-row { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 26px; font-size: 15px; font-weight: 500; }
         .contact .hand { font-family: var(--hand); font-size: 26px; color: var(--blue); margin-top: 26px; transform: rotate(-1deg); display: inline-block; }
 
-        footer { border-top: 1px solid var(--ink); padding: 18px 0 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); }
-        footer a { color: var(--ink-2); }
+        .site-footer { position: relative; isolation: isolate; min-height: 330px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; margin-top: 32px; padding: 34px 34px 19px; color: #f4efe6; background: #171916; border-top: 1px solid var(--ink); }
+        .footer-photo, .footer-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .footer-photo { z-index: -2; object-fit: cover; object-position: center 42%; filter: grayscale(100%) contrast(1.04); }
+        .site-footer::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(20,22,20,.8), rgba(20,22,20,.17) 68%), linear-gradient(0deg, rgba(13,15,13,.88), transparent 74%); }
+        .footer-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: auto; }
+        .footer-heading .eyebrow { color: rgba(244,239,230,.7); }
+        .footer-heading .eyebrow span { color: #e2c56c; }
+        .footer-heading p { margin: 13px 0 0; font-family: var(--serif); font-size: clamp(30px, 5vw, 55px); line-height: 1; letter-spacing: -.035em; }
+        .footer-heading p em { color: #e2c56c; font-weight: 400; }
+        .footer-credit { max-width: 260px; font: 10px/1.6 var(--mono); color: rgba(244,239,230,.76); text-align: right; }
+        .footer-credit a { text-decoration: underline; text-decoration-color: rgba(244,239,230,.42); text-underline-offset: 3px; }
+        .footer-base { position: relative; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 40px; padding-top: 13px; border-top: 1px solid rgba(244,239,230,.28); font: 10px var(--mono); color: rgba(244,239,230,.75); }
+        .footer-base a { color: #f4efe6; }
 
         /* gentle fade in */
-        .fade { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+        .fade { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.25,1); }
         .fade.in { opacity: 1; transform: none; }
+        .work .job:nth-child(2).fade { transition-delay: .07s; }
+        .work .job:nth-child(3).fade { transition-delay: .14s; }
+        .work .job:nth-child(4).fade { transition-delay: .21s; }
+        .work .job:nth-child(5).fade { transition-delay: .28s; }
+        .work .job:nth-child(6).fade { transition-delay: .35s; }
 
         @media (max-width: 860px) {
             .intro { grid-template-columns: 1fr; gap: 40px; padding-top: 48px; }
+            .bat-backdrop { top: 24px; right: -70px; width: min(620px, 95vw); opacity: .055; }
             .polaroid { max-width: 260px; margin-left: 8px; }
             .sh, .job { grid-template-columns: 1fr; gap: 10px; }
             .body-col { margin-left: 0; }
@@ -223,11 +274,18 @@
             .wrap { width: calc(100% - 36px); }
             .mast nav { display: none; }
             .figures { gap: 20px; }
+            .site-footer { min-height: 290px; padding: 25px 20px 16px; }
+            .footer-heading { align-items: flex-start; flex-direction: column; gap: 16px; }
+            .footer-credit { text-align: left; }
+            .footer-base { margin-top: 28px; font-size: 9px; }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .fade { opacity: 1; transform: none; transition: none; }
-            .polaroid { transition: none; }
+            .intro > div > .hello, .intro h1, .intro .lede, .intro-links { opacity: 1; animation: none; }
+            .polaroid { opacity: 1; animation: none; transition: none; }
+            .project-art, .side-art { transition: none; }
+            .bat-backdrop { animation: none; }
         }
         @media print {
             body::before { display: none; }
@@ -238,6 +296,22 @@
 
 <body>
 <div class="page">
+    <svg class="art-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="art-clinical" viewBox="0 0 220 112" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="220" height="112" rx="4" stroke="none" fill="#e8e3d2"/><g class="art-mark"><path class="art-line" d="M22 30h58q9 0 9 9v19q0 9-9 9H52l-13 11V67H22q-9 0-9-9V39q0-9 9-9z"/><path class="art-accent" d="M33 47h5v13h-5zm10-7h5v20h-5zm10 4h5v16h-5zm10-8h5v24h-5z"/><path class="art-detail" d="M104 40h92v54h-92zM116 51h55m-55 10h68m-68 10h45"/><path class="art-blue" d="M184 79l5 5 9-12"/></g></symbol>
+        <symbol id="art-nepali-model" viewBox="0 0 220 112" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="220" height="112" rx="4" stroke="none" fill="#efe1c8"/><g class="art-mark"><text x="20" y="64" fill="#b8361e" font-family="Fraunces,serif" font-size="36" stroke="none">नेपाल</text><path class="art-line" d="M129 27h67v16h-67zm0 24h49v12h-49zm0 20h61v12h-61z"/><circle cx="139" cy="35" r="3" fill="#24427a"/><circle cx="155" cy="35" r="3" fill="#b8361e"/><circle cx="171" cy="35" r="3" fill="#24427a"/><path class="art-detail" d="M25 83h72m-63 7h52"/></g></symbol>
+        <symbol id="art-telvox" viewBox="0 0 220 112" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="220" height="112" rx="4" stroke="none" fill="#e2e7dd"/><g class="art-mark"><rect x="30" y="18" width="62" height="78" rx="8" fill="#f4efe6" stroke="#1d1b18" stroke-width="2"/><path class="art-line" d="M45 30h31M50 78h21"/><circle cx="61" cy="88" r="3" fill="#b8361e"/><path class="art-blue" d="M113 52q9-20 18 0t18 0 18 0 18 0" fill="none" stroke="#24427a" stroke-width="3" stroke-linecap="round"/><path class="art-detail" d="M110 72h76m-65 8h54"/><circle cx="120" cy="30" r="5" fill="#b8361e"/><circle cx="138" cy="30" r="5" fill="#24427a"/><circle cx="156" cy="30" r="5" fill="#b8361e"/></g></symbol>
+        <symbol id="art-agentbridge" viewBox="0 0 220 112" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="220" height="112" rx="4" stroke="none" fill="#e5e0eb"/><g class="art-mark"><rect x="16" y="22" width="82" height="60" rx="5" fill="#1d1b18"/><path d="M16 35h82" stroke="#847d72" stroke-width="2"/><circle cx="26" cy="29" r="2" fill="#b8361e"/><circle cx="34" cy="29" r="2" fill="#f2c94c"/><path d="M29 49l8 6-8 6m14 0h25" stroke="#f4efe6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="122" y="30" width="82" height="50" rx="5" fill="#f4efe6" stroke="#1d1b18" stroke-width="2"/><path class="art-line" d="M136 46h52m-52 12h37"/><path d="M91 91c20 10 39 1 47-8m-6-2 6 2-1 7" fill="none" stroke="#b8361e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></symbol>
+        <symbol id="art-nepali-tts" viewBox="0 0 220 112" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="220" height="112" rx="4" stroke="none" fill="#f0e0dc"/><g class="art-mark"><path class="art-line" d="M18 22h88q9 0 9 9v35q0 9-9 9H54L39 88V75H18q-9 0-9-9V31q0-9 9-9z"/><text x="30" y="57" fill="#b8361e" font-family="Fraunces,serif" font-size="27" stroke="none">नमस्ते</text><path d="M133 58q5-24 10 0t10-13 10 26 10-36 10 25 10-8 10 6" fill="none" stroke="#24427a" stroke-width="2.5" stroke-linecap="round"/><path class="art-detail" d="M133 83h72"/></g></symbol>
+        <symbol id="art-falful" viewBox="0 0 220 112" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="220" height="112" rx="4" stroke="none" fill="#e4ead8"/><g class="art-mark"><path d="M70 35c-12-17-3-24 11-25 1 13-3 21-11 25z" fill="#628354"/><circle cx="64" cy="63" r="27" fill="#d9733e" stroke="#1d1b18" stroke-width="2"/><path d="M63 36q6-9 17-9" fill="none" stroke="#1d1b18" stroke-width="2"/><circle cx="130" cy="67" r="23" fill="#e4b83f" stroke="#1d1b18" stroke-width="2"/><path d="M129 43c-9-13-2-18 9-20 1 10-2 16-9 20z" fill="#628354"/><path class="art-detail" d="M32 98h140"/><circle cx="171" cy="43" r="7" fill="#b8361e"/><circle cx="183" cy="56" r="5" fill="#24427a"/></g></symbol>
+        <symbol id="art-banknote" viewBox="0 0 220 112" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="220" height="112" rx="4" stroke="none" fill="#e8e3d2"/><g class="art-mark"><rect x="24" y="20" width="170" height="72" rx="4" fill="#f4efe6" stroke="#1d1b18" stroke-width="2"/><path d="M32 29h10v10m134-10h10v10M32 83V73m144 10h10V73" fill="none" stroke="#b8361e" stroke-width="3"/><circle cx="62" cy="56" r="20" fill="#efe1c8" stroke="#24427a" stroke-width="2"/><path class="art-detail" d="M54 52q8-10 16 0m-17 8q9 8 18 0"/><path class="art-line" d="M98 40h69m-69 12h51m-51 12h62"/><path d="M143 77q8-12 15 0t15 0" fill="none" stroke="#b8361e" stroke-width="2"/></g></symbol>
+        <symbol id="art-answerservice" viewBox="0 0 220 112" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="220" height="112" rx="4" stroke="none" fill="#e3e5e9"/><g class="art-mark"><path d="M35 32q-8 0-8 8v31q0 8 8 8h12l12 12V79h12q8 0 8-8V40q0-8-8-8z" fill="#f4efe6" stroke="#1d1b18" stroke-width="2"/><path d="M43 53q5-15 10 0t10 0" fill="none" stroke="#b8361e" stroke-width="2.5"/><path class="art-line" d="M110 28h70v20h-70zm0 38h70v20h-70z"/><path d="M91 52h10m-5-5 5 5-5 5" stroke="#24427a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="121" cy="38" r="3" fill="#b8361e"/><path class="art-detail" d="M123 75h42m-42 8h30"/></g></symbol>
+        <symbol id="art-news" viewBox="0 0 220 112" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="220" height="112" rx="4" stroke="none" fill="#efe1c8"/><g class="art-mark"><rect x="38" y="16" width="144" height="82" rx="4" fill="#f4efe6" stroke="#1d1b18" stroke-width="2"/><path d="M51 30h43v28H51z" fill="#b8361e"/><path class="art-line" d="M106 31h61m-61 9h51M51 68h116m-116 9h97m-97 9h108"/><path d="M149 19l3-10 3 10 10 3-10 3-3 10-3-10-10-3z" fill="#24427a"/></g></symbol>
+        <symbol id="art-jobbot" viewBox="0 0 220 112" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="220" height="112" rx="4" stroke="none" fill="#e2e7dd"/><g class="art-mark"><rect x="45" y="16" width="130" height="82" rx="4" fill="#f4efe6" stroke="#1d1b18" stroke-width="2"/><path class="art-line" d="M45 34h130"/><circle cx="57" cy="25" r="3" fill="#b8361e"/><path class="art-detail" d="M59 47h91m-91 17h91m-91 17h67"/><path d="M53 44l3 3 5-6m0 17 3 3 5-6m-13 20 3 3 5-6" fill="none" stroke="#628354" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="162" cy="47" r="7" fill="#efe1c8"/><circle cx="162" cy="64" r="7" fill="#efe1c8"/><circle cx="162" cy="81" r="7" fill="#efe1c8"/></g></symbol>
+        <symbol id="art-whatsapp" viewBox="0 0 220 112" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="220" height="112" rx="4" stroke="none" fill="#dfe9dc"/><g class="art-mark"><path d="M37 20h98q12 0 12 12v40q0 12-12 12H74L54 99V84H37q-12 0-12-12V32q0-12 12-12z" fill="#f4efe6" stroke="#1d1b18" stroke-width="2"/><path d="M48 42h58m-58 14h71" stroke="#847d72" stroke-width="2" stroke-linecap="round"/><path d="M160 32q30 0 30 26t-30 26h-4l-12 10 3-17q-14-21 1-36 5-9 12-9z" fill="#b8361e"/><path d="M160 49q2 13 14 16" fill="none" stroke="#f4efe6" stroke-width="3" stroke-linecap="round"/><circle cx="161" cy="48" r="2" fill="#f4efe6"/></g></symbol>
+        <symbol id="art-equity" viewBox="0 0 220 112" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="220" height="112" rx="4" stroke="none" fill="#e5e0eb"/><g class="art-mark"><path class="art-line" d="M26 85h166M38 78V28"/><path d="M44 72l28-20 22 9 25-25 22 12 31-28" fill="none" stroke="#b8361e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="172" cy="28" r="5" fill="#24427a"/><rect x="46" y="36" width="32" height="20" rx="2" fill="#f4efe6" stroke="#1d1b18" stroke-width="1.5"/><path class="art-detail" d="M51 43h22m-22 6h15"/></g></symbol>
+        <symbol id="art-medchat" viewBox="0 0 220 112" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="220" height="112" rx="4" stroke="none" fill="#e3e5e9"/><g class="art-mark"><path d="M36 25q29-8 55 5v65q-25-13-55-5zM91 30q27-13 55-5v65q-28-8-55 5z" fill="#f4efe6" stroke="#1d1b18" stroke-width="2"/><path class="art-detail" d="M48 43q17-5 31 2m-31 10q17-5 31 2m25-12q15-8 29-5m-29 17q15-8 29-5"/><circle cx="162" cy="53" r="18" fill="#efe1c8" stroke="#b8361e" stroke-width="2"/><path d="M175 67l15 15" stroke="#1d1b18" stroke-width="4" stroke-linecap="round"/><path d="M162 43v20m-10-10h20" stroke="#24427a" stroke-width="2"/></g></symbol>
+        <symbol id="art-location" viewBox="0 0 220 112" fill="none" stroke="#1d1b18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="220" height="112" rx="4" stroke="none" fill="#e2e7dd"/><g class="art-mark"><path d="M25 25l50-8 41 11 39-9 40 8v67l-42 9-39-12-41 9-48-11z" fill="#f4efe6" stroke="#1d1b18" stroke-width="2"/><path d="M75 17v72m41-61v67m39-76v73" stroke="#c4c8b6" stroke-width="2" stroke-dasharray="4 5"/><path d="M57 73q12-30 38-17t35-6 35 2" fill="none" stroke="#b8361e" stroke-width="2.5" stroke-dasharray="4 4"/><path d="M58 45c-7 0-12 6-12 13 0 9 12 20 12 20s12-11 12-20c0-7-5-13-12-13z" fill="#24427a"/><circle cx="58" cy="58" r="4" fill="#f4efe6"/><path d="M162 61c-7 0-12 6-12 13 0 9 12 20 12 20s12-11 12-20c0-7-5-13-12-13z" fill="#b8361e"/><circle cx="162" cy="74" r="4" fill="#f4efe6"/></g></symbol>
+    </svg>
     <div class="wrap">
 
         <header class="mast">
@@ -257,6 +331,7 @@
 
         <!-- INTRO -->
         <div class="intro">
+            <figure class="bat-backdrop" aria-hidden="true"><img src="./assets/bat-shadow.svg" alt=""></figure>
             <div>
                 <div class="hello">नमस्ते, hi there —</div>
                 <h1>I build voice agents people actually talk to, and I'm teaching computers to <em>speak Nepali</em>.</h1>
@@ -324,8 +399,9 @@
             <ol class="work">
                 <li class="job fade">
                     <div class="meta">
+                        <svg class="project-art" viewBox="0 0 220 112" aria-hidden="true" focusable="false"><use href="#art-clinical"/></svg>
                         <div class="yr">2025 — now</div>
-                        Mantra Ideas<br>
+                        <span class="meta-kind">Mantra Ideas</span><br>
                         <span class="status live">In production</span>
                     </div>
                     <div>
@@ -364,8 +440,9 @@
 
                 <li class="job fade">
                     <div class="meta">
+                        <svg class="project-art" viewBox="0 0 220 112" aria-hidden="true" focusable="false"><use href="#art-nepali-model"/></svg>
                         <div class="yr">2026 — now</div>
-                        personal research<br>
+                        <span class="meta-kind">personal research</span><br>
                         <span class="status wip">Work in progress</span>
                     </div>
                     <div>
@@ -393,8 +470,9 @@
 
                 <li class="job fade">
                     <div class="meta">
+                        <svg class="project-art" viewBox="0 0 220 112" aria-hidden="true" focusable="false"><use href="#art-telvox"/></svg>
                         <div class="yr">2025 — 2026</div>
-                        voice platform<br>
+                        <span class="meta-kind">voice platform</span><br>
                         <span class="status live">In production</span>
                     </div>
                     <div>
@@ -415,8 +493,9 @@
 
                 <li class="job fade">
                     <div class="meta">
+                        <svg class="project-art" viewBox="0 0 220 112" aria-hidden="true" focusable="false"><use href="#art-agentbridge"/></svg>
                         <div class="yr">2026</div>
-                        open source<br>
+                        <span class="meta-kind">open source</span><br>
                         <span class="status oss">Open source</span>
                     </div>
                     <div>
@@ -434,8 +513,9 @@
 
                 <li class="job fade">
                     <div class="meta">
+                        <svg class="project-art" viewBox="0 0 220 112" aria-hidden="true" focusable="false"><use href="#art-nepali-tts"/></svg>
                         <div class="yr">2026</div>
-                        speech research<br>
+                        <span class="meta-kind">speech research</span><br>
                         <span class="status oss">Models public</span>
                     </div>
                     <div>
@@ -459,8 +539,9 @@
 
                 <li class="job fade">
                     <div class="meta">
+                        <svg class="project-art" viewBox="0 0 220 112" aria-hidden="true" focusable="false"><use href="#art-falful"/></svg>
                         <div class="yr">2026</div>
-                        personal app<br>
+                        <span class="meta-kind">personal app</span><br>
                         <span class="status live">Live · Android + web</span>
                     </div>
                     <div>
@@ -490,8 +571,9 @@
 
                 <li class="job fade">
                     <div class="meta">
+                        <svg class="project-art" viewBox="0 0 220 112" aria-hidden="true" focusable="false"><use href="#art-banknote"/></svg>
                         <div class="yr">2026</div>
-                        computer vision<br>
+                        <span class="meta-kind">computer vision</span><br>
                         <span class="status live">In production</span>
                     </div>
                     <div>
@@ -508,8 +590,9 @@
 
                 <li class="job fade">
                     <div class="meta">
+                        <svg class="project-art" viewBox="0 0 220 112" aria-hidden="true" focusable="false"><use href="#art-answerservice"/></svg>
                         <div class="yr">2025 — 2026</div>
-                        client work, UK<br>
+                        <span class="meta-kind">client work, UK</span><br>
                         <span class="status live">In production</span>
                     </div>
                     <div>
@@ -533,31 +616,37 @@
             </div>
             <div class="body-col side fade">
                 <article>
+                    <svg class="side-art" viewBox="0 0 220 112" aria-hidden="true" focusable="false"><use href="#art-news"/></svg>
                     <h4>AI News Digest <a class="u" href="https://github.com/45Harry/ai-news-digest" target="_blank" rel="noopener">repo ↗</a></h4>
                     <div class="t">Python · multi-provider LLM chain · Gmail</div>
                     <p>One email at 9:10 every morning with only the real AI launches from lab blogs and the news. An LLM drops the fluff, merges duplicate stories and fact-checks its own summary against the headlines, regenerating up to three times before anything is sent. It falls back across nine LLM providers down to local Ollama.</p>
                 </article>
                 <article>
+                    <svg class="side-art" viewBox="0 0 220 112" aria-hidden="true" focusable="false"><use href="#art-jobbot"/></svg>
                     <h4>jobbot <a class="u" href="https://github.com/45Harry/linkin-auto-apply" target="_blank" rel="noopener">repo ↗</a></h4>
                     <div class="t">Python · SQLite · Docker · SearXNG</div>
                     <p>Hands-off job intake that never logs into LinkedIn. Every hour it pulls from Greenhouse boards, LinkedIn alert emails in Gmail, and self-hosted SearXNG search, then puts each match in one SQLite pipeline as a ready row.</p>
                 </article>
                 <article>
+                    <svg class="side-art" viewBox="0 0 220 112" aria-hidden="true" focusable="false"><use href="#art-whatsapp"/></svg>
                     <h4>WhatsApp AI bot <a class="u" href="https://github.com/45Harry/wa-bot" target="_blank" rel="noopener">repo ↗</a></h4>
                     <div class="t">Node.js · Baileys · LLM gateway</div>
                     <p>Pairs as a linked device on my own number and replies to incoming messages with an LLM. It also saves anything that sounds like "remember to…" into a notes file. No Meta Business approval needed.</p>
                 </article>
                 <article>
+                    <svg class="side-art" viewBox="0 0 220 112" aria-hidden="true" focusable="false"><use href="#art-equity"/></svg>
                     <h4>Equity Research Tool <a class="u" href="https://github.com/45Harry/Equity-Research-Tool" target="_blank" rel="noopener">repo ↗</a></h4>
                     <div class="t">Streamlit · Groq Llama 3 · FAISS</div>
                     <p>Paste news article URLs and ask questions across them. Built during my internship, and the start of my RAG obsession.</p>
                 </article>
                 <article>
+                    <svg class="side-art" viewBox="0 0 220 112" aria-hidden="true" focusable="false"><use href="#art-medchat"/></svg>
                     <h4>Medical chatbot on Llama 2 <a class="u" href="https://github.com/45Harry/End_to_End_Medical_Chatbot_using_Llama2" target="_blank" rel="noopener">repo ↗</a></h4>
                     <div class="t">LangChain · Llama 2 · vector search</div>
                     <p>A retrieval chatbot over the five-volume Gale Encyclopedia of Medicine, and my first end-to-end LLM app.</p>
                 </article>
                 <article>
+                    <svg class="side-art" viewBox="0 0 220 112" aria-hidden="true" focusable="false"><use href="#art-location"/></svg>
                     <h4>Realtime location tracker <a class="u" href="https://github.com/45Harry/Realtime-Location-Tracker" target="_blank" rel="noopener">repo ↗</a></h4>
                     <div class="t">Node.js · Socket.IO · Leaflet</div>
                     <p>Live positions of everyone connected, on a shared map. A weekend project for learning WebSockets, which turned out to be most of my job.</p>
@@ -643,18 +732,31 @@
             </div>
         </section>
 
-        <footer>
-            <span>© 2026 Hari Narayan Sah · hand-written HTML, no frameworks</span>
-            <span><a href="https://github.com/45Harry/45Harry.github.io" target="_blank" rel="noopener">view source</a></span>
+        <footer class="site-footer fade">
+            <img class="footer-photo" src="./assets/footer-stairs.jpg" alt="" loading="lazy">
+            <div class="footer-heading">
+                <div>
+                    <div class="eyebrow"><span>THE NEXT STEP</span> / 2026</div>
+                    <p>Keep moving <em>forward.</em></p>
+                </div>
+                <div class="footer-credit">Stairs at Alexandra &amp; Ainsworth Estate<br><a href="https://unsplash.com/photos/a-person-sits-at-the-top-of-outdoor-stairs-mFXXhNwRzCU" target="_blank" rel="noopener">Photo by Kristina Latypova on Unsplash ↗</a></div>
+            </div>
+            <div class="footer-base">
+                <span>© 2026 Hari Narayan Sah · hand-written HTML, no frameworks</span>
+                <span><a href="https://github.com/45Harry/45Harry.github.io" target="_blank" rel="noopener">view source ↗</a></span>
+            </div>
         </footer>
     </div>
 </div>
 
+<script src="./supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function () {
     // local time in Lalitpur (UTC+5:45)
-    var clock = document.getElementById("clock");
     function tick() {
+        var clock = document.getElementById("clock");
+        if (!clock) return;
         try {
             var t = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Kathmandu", hour: "2-digit", minute: "2-digit" });
             var h = +t.slice(0, 2);
@@ -664,13 +766,109 @@
     }
     tick(); setInterval(tick, 30000);
 
-    // gentle fade-in on scroll
-    var els = document.querySelectorAll(".fade");
-    if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
-    var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-    }, { threshold: 0.08 });
-    els.forEach(function (e) { io.observe(e); });
+    function initReveals() {
+        var els = document.querySelectorAll(".fade:not(.in)");
+        if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+        }, { threshold: 0.08 });
+        els.forEach(function (e) { io.observe(e); });
+    }
+    initReveals();
+    window.addEventListener("portfolio:content-loaded", initReveals);
+
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("cms") === "1" || window.__CMS_PREVIEW__) return;
+    var config = window.PORTFOLIO_SUPABASE;
+    if (!config || !config.url || config.url.indexOf("YOUR_PROJECT_REF") !== -1 || !config.publishableKey || config.publishableKey.indexOf("REPLACE_WITH") !== -1 || !window.supabase) return;
+    var client = window.supabase.createClient(config.url, config.publishableKey);
+    client.from("portfolio_content").select("page_html").eq("id", "home").eq("is_published", true).maybeSingle()
+        .then(function (result) {
+            if (result.error || !result.data || !result.data.page_html) return;
+            var page = document.querySelector(".page");
+            if (!page) return;
+            page.innerHTML = result.data.page_html;
+            window.dispatchEvent(new Event("portfolio:content-loaded"));
+        }).catch(function () {});
+})();
+</script>
+<script>
+(function () {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("cms") !== "1" && !window.__CMS_PREVIEW__) return;
+
+    document.documentElement.classList.add("cms-edit-mode");
+    var editable = [
+        ".mast .name", ".mast nav a", ".sub-mast span:not(#clock)",
+        ".intro .hello", ".intro h1", ".intro .lede", ".intro-links a", ".polaroid figcaption",
+        ".sh .num", ".sh h2", ".sh p", ".sh a", ".now .k", ".now h3", ".now p", ".note",
+        ".job .yr", ".job .meta-kind", ".job .status", ".job h3", ".job .what", ".job p", ".job .fig .n", ".job .fig .l", ".job .stack", ".job .links a", ".sketch text",
+        ".side h4", ".side .t", ".side p", ".toolbox p", ".role .top b", ".role .top span", ".role .org", ".role li", ".edu b", ".edu span", ".langs",
+        ".contact .big", ".contact .big a", ".contact .small", ".contact-row a", ".contact .hand", "footer span", "footer a"
+    ].join(",");
+
+    document.querySelectorAll(editable).forEach(function (element, index) {
+        element.setAttribute("data-cms-editable", String(index));
+    });
+
+    var editorStyle = document.createElement("style");
+    editorStyle.setAttribute("data-cms-editor-style", "true");
+    editorStyle.textContent = [
+        ".cms-edit-mode [data-cms-editable] { cursor: text !important; outline: 1px dashed transparent; outline-offset: 3px; transition: outline-color .15s, background-color .15s; }",
+        ".cms-edit-mode [data-cms-editable]:hover { outline-color: #9b6d21; background-color: rgba(242, 201, 76, .12); }",
+        ".cms-edit-mode [data-cms-editable]:focus { outline: 2px solid #b8361e; outline-offset: 3px; background-color: rgba(242, 201, 76, .16); }",
+        ".cms-edit-mode img { cursor: pointer !important; }",
+        ".cms-edit-mode img:hover { outline: 2px solid #b8361e; outline-offset: 3px; }",
+        "@media (prefers-reduced-motion: reduce) { .cms-edit-mode [data-cms-editable] { transition: none; } }"
+    ].join("\n");
+    document.head.appendChild(editorStyle);
+
+    function sectionId(element) {
+        var section = element.closest("section[id]");
+        return section ? section.id : "top";
+    }
+
+    document.addEventListener("focusin", function (event) {
+        var element = event.target.closest("[data-cms-editable]");
+        if (!element) return;
+        document.querySelectorAll(".cms-selected").forEach(function (previous) { previous.classList.remove("cms-selected"); });
+        element.classList.add("cms-selected");
+        var isLink = element.tagName === "A";
+        var workItem = element.closest("#work .job");
+        var sideItem = element.closest("#side .side > article");
+        var itemKind = workItem ? "work" : sideItem ? "side" : null;
+        var itemNodes = itemKind ? document.querySelectorAll(itemKind === "work" ? "#work .work > .job" : "#side .side > article") : [];
+        window.parent.postMessage({
+            type: "cms-select",
+            kind: isLink ? "link" : "text",
+            text: element.textContent.trim().replace(/\s+/g, " ").slice(0, 260),
+            href: isLink ? element.getAttribute("href") : "",
+            section: sectionId(element),
+            itemKind: itemKind,
+            itemIndex: itemKind ? Array.prototype.indexOf.call(itemNodes, workItem || sideItem) : null
+        }, window.location.origin);
+    });
+
+    document.addEventListener("click", function (event) {
+        var image = event.target.closest("img");
+        if (image) {
+            event.preventDefault();
+            event.stopPropagation();
+            if (!image.hasAttribute("data-cms-image-id")) image.setAttribute("data-cms-image-id", String(Array.prototype.indexOf.call(document.querySelectorAll("img"), image)));
+            document.querySelectorAll(".cms-selected").forEach(function (previous) { previous.classList.remove("cms-selected"); });
+            image.classList.add("cms-selected");
+            window.parent.postMessage({ type: "cms-select", kind: "image", id: image.getAttribute("data-cms-image-id"), src: image.getAttribute("src"), alt: image.getAttribute("alt") || "", section: sectionId(image) }, window.location.origin);
+            return;
+        }
+        var element = event.target.closest("[data-cms-editable]");
+        if (!element) return;
+        if (element.tagName === "A") event.preventDefault();
+        element.focus();
+    }, true);
+
+    document.addEventListener("input", function (event) {
+        if (event.target.closest("[data-cms-editable]")) window.parent.postMessage({ type: "cms-change" }, window.location.origin);
+    });
 })();
 </script>
 </body>
