@@ -10,6 +10,15 @@
     <link rel="icon" href="./assets/favicon/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="./assets/favicon/apple-touch-icon.png">
     <meta name="theme-color" content="#f4efe6">
+    <script>
+        (function () {
+            var meta = document.querySelector('meta[name="theme-color"]');
+            var theme = "light";
+            try { if (window.localStorage.getItem("portfolio-theme") === "dark") theme = "dark"; } catch (e) {}
+            document.documentElement.dataset.theme = theme;
+            if (theme === "dark" && meta) meta.setAttribute("content", "#111311");
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -27,6 +36,11 @@
             --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
             --hand: "Caveat", "Comic Sans MS", cursive;
             --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+        }
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --paper: #111311; --paper-2: #1b1e1b; --ink: #efeee7; --ink-2: #c5c2b9;
+            --ink-3: #96948a; --rule: #373a34; --red: #e46b4d; --blue: #8aa8e4;
         }
 
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -46,10 +60,17 @@
             content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .5;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.22 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
-        #city-scene { position: fixed; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.1s ease; }
-        body.city-scene-on #city-scene { opacity: .25; }
-        @media (prefers-reduced-motion: reduce) { #city-scene { transition: none; } }
-        @media print { #city-scene { display: none !important; } }
+        #gotham-scene { position: fixed; z-index: 0; top: 0; right: 0; width: min(44vw, 640px); height: 100vh; height: 100dvh; overflow: hidden; pointer-events: none; opacity: .68; background: linear-gradient(180deg, #d5d5ca 0%, #b8c3c5 38%, #97a6ab 70%, #cabfae 100%); -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.3) 26%, rgba(0,0,0,.85) 46%, #000 58%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.3) 26%, rgba(0,0,0,.85) 46%, #000 58%); }
+        #gotham-scene canvas { display: block; width: 100%; height: 100%; }
+        html.cms-edit-mode #gotham-scene { display: none; }
+        html[data-theme="dark"] #gotham-scene { opacity: .88; background: radial-gradient(ellipse at 28% 22%, #223047 0%, transparent 52%), linear-gradient(180deg, #080b12 0%, #101724 62%, #2b2219 100%); }
+        #gotham-scene[data-layout="overlay"] { opacity: .26; }
+        html[data-theme="dark"] #gotham-scene[data-layout="overlay"] { opacity: .46; }
+        @media (max-width: 700px) { #gotham-scene { width: 60vw; } #gotham-scene[data-layout="overlay"] { opacity: .2; } html[data-theme="dark"] #gotham-scene[data-layout="overlay"] { opacity: .38; } }
+        @media print { #gotham-scene { display: none !important; } }
+        html[data-theme="dark"] body::before { opacity: .28; }
+        html[data-theme="dark"] .polaroid { background: #e9e4d9; color: #1d1b18; }
+        html[data-theme="dark"] .now { background: rgba(255,255,255,.035); }
         .page { position: relative; z-index: 1; }
         #bat-cursor { position: fixed; z-index: 999; left: 0; top: 0; pointer-events: none; user-select: none; opacity: 0; color: var(--ink); filter: drop-shadow(0 2px 3px rgba(29,27,24,.28)); transform: translate3d(-100px,-100px,0); will-change: transform; transition: color .15s ease; }
         #bat-cursor svg { display: block; width: 46px; height: auto; overflow: visible; }
@@ -96,9 +117,20 @@
         .mast nav a { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; text-decoration: none; color: var(--ink-2); white-space: nowrap; transition: color .18s ease, background-color .18s ease, box-shadow .18s ease; }
         .mast nav a:hover { color: var(--ink); background: rgba(255,252,245,.9); box-shadow: 0 1px 2px rgba(29,27,24,.08); }
         .mast nav a[aria-current="location"] { color: var(--paper); background: var(--ink); box-shadow: 0 2px 7px rgba(29,27,24,.24); }
-        .mast nav a:last-child { background: var(--red); color: #fff9f0; box-shadow: 0 3px 9px -3px rgba(184,54,30,.55); }
-        .mast nav a:last-child:hover { background: #9f2c16; color: #fff9f0; box-shadow: 0 3px 10px -3px rgba(184,54,30,.65); }
-        .mast nav a:last-child[aria-current="location"] { background: var(--red); color: #fff9f0; }
+        .mast nav a:last-of-type { background: var(--red); color: #fff9f0; box-shadow: 0 3px 9px -3px rgba(184,54,30,.55); }
+        .mast nav a:last-of-type:hover { background: #9f2c16; color: #fff9f0; box-shadow: 0 3px 10px -3px rgba(184,54,30,.65); }
+        .mast nav a:last-of-type[aria-current="location"] { background: var(--red); color: #fff9f0; }
+        .theme-toggle { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; margin-left: 4px; border: 1px solid rgba(29,27,24,.14); border-radius: 999px; background: rgba(255,252,245,.7); color: var(--ink-2); font: 500 12px/1 var(--mono); white-space: nowrap; transition: color .18s ease, background-color .18s ease, border-color .18s ease; }
+        .theme-toggle:hover { color: var(--red); border-color: rgba(184,54,30,.45); }
+        html[data-theme="dark"] .mast { background: rgba(20,23,20,.76); border-color: rgba(255,255,255,.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 10px 30px -22px rgba(0,0,0,.9); }
+        html[data-theme="dark"] .mast.is-scrolled { background: rgba(20,23,20,.92); border-color: rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 16px 36px -22px rgba(0,0,0,.95); }
+        html[data-theme="dark"] .mast nav { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.08); }
+        html[data-theme="dark"] .mast nav a:hover { background: rgba(255,255,255,.09); box-shadow: none; }
+        html[data-theme="dark"] .mast nav a[aria-current="location"] { color: var(--paper); background: var(--ink); box-shadow: 0 2px 7px rgba(0,0,0,.4); }
+        html[data-theme="dark"] .mast nav a:last-of-type { background: var(--red); color: #fff9f0; }
+        html[data-theme="dark"] .mast nav a:last-of-type:hover { background: #c9482f; color: #fff9f0; }
+        html[data-theme="dark"] .theme-toggle { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.16); color: var(--ink-2); }
+        html[data-theme="dark"] .theme-toggle:hover { color: #ff8a70; border-color: rgba(255,138,112,.5); }
         .mast-progress { position: absolute; left: 18px; right: 18px; bottom: -1px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--red), #d9863f); transform: scaleX(0); transform-origin: left center; opacity: .8; pointer-events: none; }
         section[id], .contact[id] { scroll-margin-top: 96px; }
         .sub-mast {
@@ -282,7 +314,6 @@
 
         @media (max-width: 860px) {
             .intro { grid-template-columns: 1fr; gap: 40px; padding-top: 48px; }
-            body.city-scene-on #city-scene { opacity: .17; }
             .polaroid { max-width: 260px; margin-left: 8px; }
             .sh, .job { grid-template-columns: 1fr; gap: 10px; }
             .body-col { margin-left: 0; }
@@ -294,6 +325,13 @@
             .mast nav { font-size: 13px; }
             .mast nav a { padding: 0 11px; }
         }
+        @media (max-width: 720px) {
+            .mast { flex-wrap: wrap; gap: 8px; }
+            .mast nav { order: 2; width: 100%; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+            .mast nav::-webkit-scrollbar { display: none; }
+            .theme-toggle { position: absolute; top: 10px; right: 12px; z-index: 2; height: 30px; padding: 0 10px; margin: 0; font-size: 11px; }
+            .mast.is-scrolled .theme-toggle { top: 8px; right: 10px; }
+        }
         @media (max-width: 520px) {
             body { font-size: 16px; }
             .wrap { width: calc(100% - 36px); }
@@ -304,6 +342,8 @@
             .mast .name span { display: none; }
             .mast nav { order: 2; width: 100%; font-size: 12.5px; overflow-x: auto; padding: 3px; white-space: nowrap; scrollbar-width: none; }
             .mast nav a { height: 30px; padding: 0 12px; }
+            .theme-toggle { position: absolute; top: 8px; right: 10px; height: 30px; padding: 0 10px; margin: 0; font-size: 11px; }
+            .mast.is-scrolled .theme-toggle { top: 7px; right: 9px; }
             .mast nav::-webkit-scrollbar { display: none; }
             .sub-mast { padding-top: 10px; font-size: 10px; }
             .figures { gap: 20px; }
@@ -326,6 +366,7 @@
 </head>
 
 <body>
+<div id="gotham-scene" aria-hidden="true"></div>
 <span id="bat-cursor" aria-hidden="true">
         <svg viewBox="0 0 64 48" xmlns="http://www.w3.org/2000/svg">
             <g class="bat-wing">
@@ -398,6 +439,7 @@
                 <a href="#side">Side projects</a>
                 <a href="#cv">CV</a>
                 <a href="#contact">Say hi</a>
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">☾ Dark</button>
             </nav>
             <span class="mast-progress" aria-hidden="true"></span>
         </header>
@@ -827,6 +869,39 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function () {
+    function syncThemeButton() {
+        var button = document.getElementById("theme-toggle");
+        if (!button) {
+            var nav = document.querySelector(".mast nav");
+            if (!nav) return;
+            button = document.createElement("button");
+            button.className = "theme-toggle";
+            button.id = "theme-toggle";
+            button.type = "button";
+            nav.appendChild(button);
+        }
+        var isDark = document.documentElement.dataset.theme === "dark";
+        button.textContent = isDark ? "☀ Light" : "☾ Dark";
+        button.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+        button.setAttribute("aria-pressed", String(isDark));
+    }
+    function applyTheme(mode, persist) {
+        var isDark = mode === "dark";
+        document.documentElement.dataset.theme = isDark ? "dark" : "light";
+        if (persist) { try { window.localStorage.setItem("portfolio-theme", isDark ? "dark" : "light"); } catch (e) {} }
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", isDark ? "#111311" : "#f4efe6");
+        syncThemeButton();
+        window.dispatchEvent(new CustomEvent("portfolio:theme", { detail: isDark ? "dark" : "light" }));
+    }
+    document.addEventListener("click", function (event) {
+        var button = event.target && event.target.closest ? event.target.closest("#theme-toggle") : null;
+        if (!button) return;
+        applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+    });
+    window.addEventListener("portfolio:content-loaded", syncThemeButton);
+    applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light", false);
+
     // local time in Lalitpur (UTC+5:45)
     function tick() {
         var clock = document.getElementById("clock");
@@ -995,7 +1070,7 @@
     });
 })();
 </script>
-<script type="module" src="./assets/city-scene.js"></script>
+<script type="module">if (!new URLSearchParams(location.search).has("cms") && !window.__CMS_PREVIEW__) import("./assets/gotham-scene.js");</script>
 </body>
 
 </html>

@@ -3,6 +3,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "cms": "node cms-server.mjs"
+    "cms": "node cms-server.mjs",
+    "build:scene": "esbuild gotham-scene.ts --bundle --minify --format=esm --target=es2020 --outfile=assets/gotham-scene.js"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.180.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
   }
 }
